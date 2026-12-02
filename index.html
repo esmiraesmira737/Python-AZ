@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="az" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PyAz — 11-ci Sinif və Abituriyentlər üçün Python (DİM)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sol Naviqasiya Paneli (Persistent Left Sidebar) -->
+    <aside class="sidebar" id="sidebar" aria-label="Əsas naviqasiya">
+      <div class="sidebar-header">
+        <a href="#dashboard" class="brand" data-route="dashboard">
+          <div class="brand-logo" aria-hidden="true">Py</div>
+          <div class="brand-text">
+            <span class="brand-title">PyAz Akademiya</span>
+            <span class="brand-subtitle">11-ci Sinif &amp; DİM</span>
+          </div>
+        </a>
+        <button class="icon-btn mobile-close-btn" id="closeSidebarBtn" aria-label="Menyunu bağla">✕</button>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebarNav">
+        <div class="nav-group">
+          <div class="nav-group-title">Ümumi</div>
+          <button class="nav-item active" data-route="dashboard">
+            <span class="nav-icon">🏠</span>
+            <span class="nav-label">Ana Səhifə</span>
+          </button>
+          <button class="nav-item" data-route="playground">
+            <span class="nav-icon">💻</span>
+            <span class="nav-label">Kod Meydançası</span>
+          </button>
+          <button class="nav-item" data-route="cheatsheet">
+            <span class="nav-icon">📋</span>
+            <span class="nav-label">Yaddaş Vərəqi</span>
+          </button>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-group-title">Tədris Modulları</div>
+          <button class="nav-item" data-route="modul-1">
+            <span class="nav-icon">1️⃣</span>
+            <span class="nav-label">Modul 1: Python Əsasları</span>
+            <span class="nav-status" data-status-for="modul-1"></span>
+          </button>
+          <button class="nav-item" data-route="modul-2">
+            <span class="nav-icon">2️⃣</span>
+            <span class="nav-label">Modul 2: Funksiyalar</span>
+            <span class="nav-status" data-status-for="modul-2"></span>
+          </button>
+          <button class="nav-item" data-route="modul-3">
+            <span class="nav-icon">3️⃣</span>
+            <span class="nav-label">Modul 3: Alqoritm Növləri</span>
+            <span class="nav-status" data-status-for="modul-3"></span>
+          </button>
+          <button class="nav-item" data-route="modul-4">
+            <span class="nav-icon">4️⃣</span>
+            <span class="nav-label">Modul 4: Klassik Məsələlər</span>
+            <span class="nav-status" data-status-for="modul-4"></span>
+          </button>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-group-title">DİM Qiymətləndirmə</div>
+          <button class="nav-item" data-route="quiz">
+            <span class="nav-icon">📝</span>
+            <span class="nav-label">Test Tapşırıqları</span>
+            <span class="nav-badge" id="quizNavBadge">28</span>
+          </button>
+          <button class="nav-item" data-route="situations">
+            <span class="nav-icon">🧩</span>
+            <span class="nav-label">Situasiya Məsələləri</span>
+            <span class="nav-badge" id="situationsNavBadge">5</span>
+          </button>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="engine-pill" id="engineStatusPill" title="Python icra mühiti">
+          <span class="status-dot loading" id="engineDot"></span>
+          <span id="engineStatusText">Python yüklənir...</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Mobil örtük -->
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- Əsas İş Sahəsi -->
+    <div class="main-wrapper">
+      <!-- Üst Başlıq və Tərəqqi Çubuğu -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-menu-btn" id="openSidebarBtn" aria-label="Menyunu aç">☰</button>
+          <div class="breadcrumb" id="topbarBreadcrumb">Ana Səhifə</div>
+        </div>
+
+        <div class="topbar-center">
+          <div class="progress-widget" title="Tamamlanan dərslər və testlər üzrə ümumi tərəqqi">
+            <div class="progress-meta">
+              <span class="progress-title">Ümumi Tərəqqi</span>
+              <span class="progress-value" id="globalProgressText">0%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="globalProgressFill" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <button class="btn btn-outline btn-sm" id="quickPlaygroundBtn" title="Sürətli Python Meydançasını aç">
+            <span>▶</span>
+            <span class="hide-sm">Meydança</span>
+          </button>
+          <button class="icon-btn theme-toggle" id="themeToggleBtn" aria-label="Mövzunu dəyiş" title="İşıqlı / Qaranlıq rejim">
+            <span id="themeIcon">🌙</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Dinamik Məzmun Sahəsi -->
+      <main class="main-content" id="mainContent">
+        <!-- JS tərəfindən doldurulur -->
+      </main>
+    </div>
+  </div>
+
+  <!-- Sürətli Python Kod Meydançası (Slide-over Drawer) -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="playground-drawer" id="playgroundDrawer" aria-label="Sürətli Python Meydançası">
+    <div class="drawer-header">
+      <div>
+        <h3>💻 İnteraktiv Python Meydançası</h3>
+        <p class="muted-text">Kodu redaktə edin və nəticəni dərhal görün</p>
+      </div>
+      <button class="icon-btn" id="closeDrawerBtn" aria-label="Meydançanı bağla">✕</button>
+    </div>
+    <div class="drawer-body">
+      <div class="playground-box">
+        <div class="editor-toolbar">
+          <span class="editor-lang-tag">Python 3</span>
+          <div class="editor-actions">
+            <button class="btn btn-ghost btn-xs" id="drawerClearBtn">Təmizlə</button>
+            <button class="btn btn-primary btn-xs" id="drawerRunBtn">▶ İcra Et</button>
+          </div>
+        </div>
+        <textarea id="drawerCodeInput" class="code-textarea" spellcheck="false" aria-label="Python kodu"></textarea>
+        <div class="stdin-box">
+          <label for="drawerStdinInput">Giriş verilənləri (<code>input()</code> üçün, hər sətirdə bir dəyər):</label>
+          <textarea id="drawerStdinInput" class="stdin-textarea" rows="2" placeholder="Məsələn:&#10;5&#10;12"></textarea>
+        </div>
+        <div class="console-box">
+          <div class="console-header">
+            <span>Nəticə (Konsol)</span>
+            <button class="btn-link" id="drawerClearConsoleBtn">Konsolu təmizlə</button>
+          </div>
+          <pre id="drawerConsoleOutput" class="console-output">Kodu icra etmək üçün "▶ İcra Et" düyməsini sıxın...</pre>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Skriptlər (file:// və http:// üçün tam uyğun ardıcıllıqla) -->
+  <script src="js/py-runner.js"></script>
+  <script src="js/curriculum-data.js"></script>
+  <script src="js/quiz-data.js"></script>
+  <script src="js/situations-data.js"></script>
+  <script src="js/cheatsheet-data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
